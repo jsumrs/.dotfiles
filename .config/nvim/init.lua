@@ -165,6 +165,7 @@ require('mini.bufremove').setup({})
 -- Close buffer and preserve window layout
 vim.keymap.set('n', '<leader>bc', '<cmd>lua pcall(MiniBufremove.delete)<cr>', {desc = 'Close buffer'})
 
+
 -- See :help MiniFiles.config
 local mini_files = require('mini.files')
 mini_files.setup({})
@@ -191,6 +192,7 @@ vim.keymap.set('n', '<leader>ff', '<cmd>Pick files<cr>', {desc = 'Search all fil
 vim.keymap.set('n', '<leader>fg', '<cmd>Pick grep_live<cr>', {desc = 'Search in project'})
 vim.keymap.set('n', '<leader>fd', '<cmd>Pick diagnostic<cr>', {desc = 'Search diagnostics'})
 vim.keymap.set('n', '<leader>fs', '<cmd>Pick buf_lines<cr>', {desc = 'Buffer local search'})
+vim.keymap.set('n', '<leader>m', '<cmd>make<cr>', {desc = 'Run make'})
 
 -- See :help MiniStatusline.config
 require('mini.statusline').setup({})
