@@ -1,4 +1,4 @@
---- ========================================================================== --
+--# inference.py- ========================================================================== --
 -- ==                         CHEATSHEET (temporary)                       == --
 -- ========================================================================== --
 
@@ -125,12 +125,12 @@ vim.keymap.set({'n', 'x'}, 'gp', '"+p', {desc = 'Paste clipboard content'})
 vim.pack.add({
   'https://github.com/folke/which-key.nvim',
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/Mofiqul/adwaita.nvim',
   {src = 'https://github.com/nvim-mini/mini.nvim', version = 'main'},
   {src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main'},
 	{src = "https://github.com/rose-pine/neovim", name = "rose-pine"},
 	{src = 'https://github.com/maxmx03/fluoromachine.nvim',},  
 })
-
 
 -- ========================================================================== --
 -- ==                         PLUGIN CONFIGURATION                         == --
@@ -141,8 +141,8 @@ local fm = require 'fluoromachine'
 fm.setup {
 	theme = 'delta'
 }
-
-vim.cmd.colorscheme('fluoromachine')
+vim.g.adwaita_darker = true
+vim.cmd.colorscheme('adwaita')
 
 -- See :help MiniAlign.config
 require('mini.align').setup()
@@ -253,6 +253,7 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.lsp.enable('pyright')
 vim.lsp.enable('ruff')
 vim.lsp.enable('zls')
+vim.lsp.enable('gopls')
 
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
