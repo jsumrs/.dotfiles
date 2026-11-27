@@ -1,0 +1,19 @@
+# BEGIN_KITTY_THEME
+# Mellow
+include delta.conf
+# END_KITTY_THEME
+
+# no paste on middle click
+mouse_map middle release grabbed,ungrabbed no_op
+# selecting text shouldn't touch the primary selection either
+copy_on_select no
+
+modify_font cell_height 120%
+#modify_font baseline 2
+font_size        16
+# BEGIN_KITTY_FONTS
+font_family      family='AtkynsonMono Nerd Font Mono' style=Light
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+# END_KITTY_FONTS
