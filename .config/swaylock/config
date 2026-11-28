@@ -1,0 +1,45 @@
+# Previous lock-screen wallpaper (uncomment both lines to restore):
+#image=/home/june/Pictures/my-neighbour-totoro-sunflowers.png
+#scaling=fill
+
+# IBM workstation look: solid Adwaita teal (#2190a4), lighter teal ring (#6ad0e1).
+color=2190a4
+font=Px437 IBM PS/55 re.
+font-size=32
+indicator-radius=110
+indicator-thickness=8
+show-failed-attempts
+
+# Ring colours: idle / typing / clearing / verifying / wrong
+inside-color=2190a4
+ring-color=6ad0e1
+line-color=2190a4
+separator-color=2190a4
+text-color=ffffff
+key-hl-color=000000
+bs-hl-color=ffa348
+
+inside-clear-color=2190a4
+ring-clear-color=ffa348
+line-clear-color=2190a4
+text-clear-color=ffffff
+
+inside-ver-color=2190a4
+ring-ver-color=ffffff
+line-ver-color=2190a4
+text-ver-color=ffffff
+
+inside-wrong-color=2190a4
+ring-wrong-color=ed333b
+line-wrong-color=2190a4
+text-wrong-color=ffffff
+
+caps-lock-key-hl-color=ffa348
+caps-lock-bs-hl-color=ed333b
+inside-caps-lock-color=2190a4
+ring-caps-lock-color=ffa348
+text-caps-lock-color=ffffff
+
+layout-bg-color=2190a4
+layout-border-color=6ad0e1
+layout-text-color=ffffff

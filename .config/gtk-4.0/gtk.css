@@ -1,0 +1,23 @@
+/*
+ * IBM workstation tweaks layered on Adwaita / libadwaita (dark).
+ * Square corners, no drop shadows, no transitions.
+ * Delete this file to return to stock Adwaita.
+ */
+
+* {
+    border-radius: 0;
+    transition: none;
+    outline-offset: 0;
+}
+
+window, window.csd, window.background, window.dialog,
+dialog, sheet, popover > contents, popover > arrow,
+menu, .menu, .context-menu, tooltip, .tooltip, toast {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+headerbar, .titlebar {
+    border-radius: 0;
+    box-shadow: none;
+}

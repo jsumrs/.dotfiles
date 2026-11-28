@@ -1,0 +1,242 @@
+/*
+ * Waybar — IBM workstation style on the Adwaita darker palette.
+ * Flat, opaque, square, no transitions or animations.
+ * Original: /etc/xdg/waybar/style.css
+ *
+ *   #000000 bg        #101010 bg-alt     #282828 inactive border
+ *   #deddda fg        #9a9996 fg-dim     #2190a4 rule / frame
+ *   #2190a4 accent    #c01c28 urgent     #ffa348 warning
+ */
+
+* {
+    font-family: 'Px437 IBM PS/55 re.', monospace;
+    font-size: 32px;            /* 32px = native PS/55 size (32ppem): crisp */
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+    animation: none;
+}
+
+window#waybar {
+    background-color: #000000;
+    border-bottom: 2px solid #2190a4;
+    color: #deddda;
+}
+
+/* Everything except the clock uses the smaller font.
+ * PS/55 blurs below 32px, so these use VGA 8x16 at its native 16px. */
+#workspaces button label,
+#mode,
+#scratchpad,
+#idle_inhibitor,
+#pulseaudio,
+#custom-power,
+#network,
+#cpu,
+#memory,
+#temperature,
+#battery,
+#power-profiles-daemon {
+    font-family: 'Px437 IBM VGA 8x16', monospace;
+    font-size: 16px;
+}
+
+window#waybar.hidden {
+    opacity: 1;
+}
+
+tooltip {
+    background-color: #000000;
+    border: 2px solid #2190a4;
+    border-radius: 0;
+}
+
+tooltip label {
+    color: #deddda;
+}
+
+button {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+button:hover {
+    background: #282828;
+    box-shadow: none;
+}
+
+/* Workspaces: reverse video for the focused one, like a selected field. */
+#workspaces button {
+    padding: 0 8px;
+    min-width: 0;               /* drop GTK's minimum button width */
+    background-color: transparent;
+    color: #9a9996;
+    border-right: 2px solid #282828;
+}
+
+#workspaces button:hover {
+    background: #282828;
+    color: #deddda;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: #deddda;
+    color: #000000;
+}
+
+#workspaces button.urgent {
+    background-color: #c01c28;
+    color: #ffffff;
+}
+
+#mode {
+    background-color: #2190a4;
+    color: #ffffff;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#custom-power,
+#language,
+#keyboard-state,
+#mpd {
+    padding: 0 8px;
+    color: #deddda;
+    background-color: transparent;
+    border-left: 2px solid #282828;
+}
+
+#window {
+    padding: 0 8px;
+    color: #deddda;
+}
+
+#window,
+#workspaces {
+    margin: 0;
+}
+
+#clock {
+    background-color: #2190a4;
+    color: #ffffff;
+    border-left: none;
+}
+
+/* State colours — text only, panels stay flat black. */
+#battery.charging,
+#battery.plugged      { color: #57e389; }
+#battery.warning:not(.charging)  { color: #ffa348; }
+#battery.critical:not(.charging) { background-color: #c01c28; color: #ffffff; }
+
+#network.disconnected { color: #ed333b; }
+#pulseaudio.muted,
+#wireplumber.muted    { color: #9a9996; }
+/* CPU / MEM / TMP: red text when really high (90% / 90% / 80C). */
+#cpu.critical,
+#memory.critical,
+#temperature.critical { color: #ed333b; }
+
+#power-profiles-daemon.performance { color: #ffa348; }
+#power-profiles-daemon.balanced    { color: #2190a4; }
+#power-profiles-daemon.power-saver { color: #57e389; }
+
+#idle_inhibitor.activated {
+    background-color: #deddda;
+    color: #000000;
+}
+
+#scratchpad.empty {
+    background-color: transparent;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #c01c28;
+}
+
+#mpd.disconnected { color: #ed333b; }
+#mpd.stopped,
+#mpd.paused       { color: #9a9996; }
+
+#keyboard-state > label {
+    padding: 0 4px;
+}
+
+#keyboard-state > label.locked {
+    background: #deddda;
+    color: #000000;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#privacy {
+    padding: 0;
+}
+
+#privacy-item {
+    padding: 0 8px;
+    color: #ffffff;
+}
+
+#privacy-item.screenshare { background-color: #c01c28; }
+#privacy-item.audio-in    { background-color: #2190a4; }
+#privacy-item.audio-out   { background-color: #2190a4; }
+#privacy-item.location    { background-color: #2190a4; }
+
+/* Power button + its popup menu (custom/power). */
+#custom-power:hover {
+    background-color: #deddda;
+    color: #000000;
+}
+
+menu {
+    background-color: #000000;
+    border: 2px solid #2190a4;
+    border-radius: 0;
+    padding: 0;
+}
+
+menu menuitem {
+    padding: 2px 16px;
+    color: #deddda;
+    border-radius: 0;
+}
+
+menu menuitem:hover {
+    background-color: #deddda;
+    color: #000000;
+}
+
+menu menuitem:hover label {
+    color: #000000;
+}
+
+menu separator {
+    background-color: #282828;
+    min-height: 2px;
+    margin: 2px 0;
+}

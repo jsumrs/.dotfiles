@@ -1,0 +1,24 @@
+/*
+ * IBM workstation tweaks layered on Adwaita (dark).
+ * Square corners, no drop shadows, no transitions.
+ * Delete this file to return to stock Adwaita.
+ */
+
+* {
+    border-radius: 0;
+    transition: none;
+    -gtk-outline-radius: 0;
+}
+
+window, decoration, decoration:backdrop,
+.csd decoration, .csd decoration:backdrop,
+menu, .menu, .context-menu, popover, popover.background,
+tooltip, .tooltip {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+headerbar, .titlebar {
+    border-radius: 0;
+    box-shadow: none;
+}
