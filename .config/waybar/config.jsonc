@@ -14,6 +14,7 @@
     "modules-center": [],
     "modules-right": [
         "idle_inhibitor",
+        "custom/display",
         "pulseaudio",
         // System stats: drawn in the small font (see style.css)
         "network",
@@ -114,6 +115,12 @@
             "activated": "AWAKE",
             "deactivated": "IDLE"
         }
+    },
+    "custom/display": {
+        // Display settings TUI (wlr-randr + whiptail, themed like nmtui)
+        "format": "DISP",
+        "tooltip-format": "Display settings",
+        "on-click": "kitty --class displays -o color6=#2190a4 -o color14=#2190a4 -e $HOME/.config/waybar/display_menu.sh"
     },
     "tray": {
         // "icon-size": 21,

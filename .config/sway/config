@@ -33,7 +33,9 @@ set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 # Previous wallpaper (swap the comment to restore):
 # output * bg /home/june/Pictures/my-neighbour-totoro-sunflowers.png fill
-output * bg #2190a4 solid_color
+#output * bg #2190a4 solid_color
+output * bg #000000 solid_color
+
 #
 # Example configuration:
 #
