@@ -2,7 +2,8 @@
 
 - zsh
 - fzf
-- vim + clipboard suppotr (& run vim plug)
+- nvim
+- ripgrep
 - stow
 - git
 - zoxide
