@@ -125,6 +125,7 @@ vim.keymap.set({'n', 'x'}, 'gp', '"+p', {desc = 'Paste clipboard content'})
 vim.pack.add({
   'https://github.com/folke/which-key.nvim',
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/vimwiki/vimwiki',
   'https://github.com/Mofiqul/adwaita.nvim',
   {src = 'https://github.com/nvim-mini/mini.nvim', version = 'main'},
   {src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main'},
@@ -226,7 +227,18 @@ vim.api.nvim_create_autocmd('ColorScheme', {callback = pick_nmtui_colors})
 -- :help MiniExtra.pickers
 vim.keymap.set('n', '<leader>?', '<cmd>Pick oldfiles<cr>', {desc = 'Search file history'})
 vim.keymap.set('n', '<leader><space>', '<cmd>Pick buffers<cr>', {desc = 'Search open files'})
-vim.keymap.set('n', '<leader>ff', '<cmd>Pick files<cr>', {desc = 'Search all files'})
+vim.keymap.set('n', '<leader>ff', function()
+  -- Like `:Pick files`, but include dotfiles (still respects .gitignore)
+  MiniPick.builtin.cli(
+    {command = {'rg', '--files', '--hidden', '--color=never', '--glob', '!.git/'}},
+    {source = {
+      name = 'Files (hidden)',
+      show = function(buf_id, items, query)
+        MiniPick.default_show(buf_id, items, query, {show_icons = true})
+      end,
+    }}
+  )
+end, {desc = 'Search all files'})
 vim.keymap.set('n', '<leader>fg', '<cmd>Pick grep_live<cr>', {desc = 'Search in project'})
 vim.keymap.set('n', '<leader>fd', '<cmd>Pick diagnostic<cr>', {desc = 'Search diagnostics'})
 vim.keymap.set('n', '<leader>fs', '<cmd>Pick buf_lines<cr>', {desc = 'Buffer local search'})
@@ -252,6 +264,7 @@ require('mini.completion').setup({
 -- See :help which-key.nvim-which-key-setup
 require('which-key').setup({
   preset = 'helix',
+  win = {border = 'single'}, -- square like nmtui
   icons = {
     mappings = false,
     keys = {
