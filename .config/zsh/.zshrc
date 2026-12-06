@@ -52,8 +52,8 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' # case-insensitive mat
 command -v fzf >/dev/null && source <(fzf --zsh)             # Ctrl-R history search, Ctrl-T file picker
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
-# ---- Prompt ----
-PROMPT='%1~: '   
+# ---- Prompt (Linux Mint style: green user@host, blue path) ----
+PROMPT='%F{green}%n@%m%f:%F{blue}%~%f%(!.#.$) '
 
 
 # ---- Plugins (Mac: brew install, WSL: apt install zsh-autosuggestions zsh-syntax-highlighting) ----
@@ -65,6 +65,4 @@ if [[ $OSTYPE == darwin* ]]; then _zsh_plugins=/opt/homebrew/share; else _zsh_pl
 [[ -r $_zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
     source $_zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 unset _zsh_plugins
-
-command -v starship >/dev/null && eval "$(starship init zsh)"
 
