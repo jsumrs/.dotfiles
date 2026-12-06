@@ -4,6 +4,10 @@ export PATH="$HOME/.local/bin:$PATH"
 export BUN_INSTALL="$HOME/.bun" 
 export PATH="$BUN_INSTALL/bin:$PATH" 
 
+# opencode + llama.cpp (local)
+export PATH="$HOME/.opencode/bin:/usr/local/cuda/bin:$PATH"
+export LD_LIBRARY_PATH="$HOME/.local/lib:$LD_LIBRARY_PATH"
+
 if [[ $OSTYPE == darwin* ]]; then
   #macos stuff
 else
@@ -65,4 +69,20 @@ if [[ $OSTYPE == darwin* ]]; then _zsh_plugins=/opt/homebrew/share; else _zsh_pl
 [[ -r $_zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
     source $_zsh_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 unset _zsh_plugins
+
+# ---- llama.cpp (local) ----
+llama-up() {
+  llama-server \
+    -hf bartowski/Qwen4-35B-A3B-GGUF:Q4_K_S \
+    --fit on \
+    -c 32768 \
+    -np 1 \
+    --no-mmproj \
+    --jinja \
+    --host 127.0.0.1 \
+    --port 9931 \
+    "$@"
+}
+
+llama-down() { pkill -TERM -f llama-server; }
 
