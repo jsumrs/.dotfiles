@@ -13,6 +13,9 @@ vim.o.hlsearch = false
 vim.o.tabstop = 4
 vim.o.shiftwidth = 0
 vim.o.showmode = false
+-- Follow the terminal: 0.12 auto-enables termguicolors on true-color terminals,
+-- which would apply the built-in RGB highlight defaults. Turn it off so colors
+-- fall back to the terminal's palette (Normal has ctermfg/ctermbg=NONE).
 vim.o.termguicolors = true
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
@@ -178,6 +181,16 @@ require('which-key').setup({
 require('which-key').add({
   {'<leader>f', group = 'Fuzzy Find'},
   {'<leader>b', group = 'Buffer'},
+  {'<leader>w', group = 'Wiki'},
+  {'<leader>ww', desc = 'Wiki index'},
+  {'<leader>wt', desc = 'Wiki index (new tab)'},
+  {'<leader>ws', desc = 'Select wiki'},
+  {'<leader>wi', desc = 'Diary index'},
+  {'<leader>w<space>i', desc = 'Diary: generate links'},
+  {'<leader>w<space>w', desc = 'Diary: today'},
+  {'<leader>w<space>t', desc = 'Diary: today (new tab)'},
+  {'<leader>w<space>y', desc = 'Diary: yesterday'},
+  {'<leader>w<space>m', desc = 'Diary: tomorrow'},
 })
 
 -- Treesitter setup
@@ -227,3 +240,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- zig format
 vim.g.zig_fmt_autosave = 0
 vim.g.zig_fmt_parse_errors = 0
+
+-- vimwiki
+vim.g.vimwiki_list = { {path = '~/Wiki/'} }
+vim.keymap.set('n', '<leader>wf', ':VimwikiSearch //<Left>', { desc = "Search wiki" })
