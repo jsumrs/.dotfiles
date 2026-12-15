@@ -71,7 +71,12 @@ if [[ $OSTYPE == darwin* ]]; then _zsh_plugins=/opt/homebrew/share; else _zsh_pl
 unset _zsh_plugins
 
 # ---- llama.cpp (local) ----
-llama-up() {
+# ---- OpenCode ----
+# `oc "prompt"` runs opencode non-interactively and pages long output.
+# -R keeps ANSI colors from opencode; add -F to auto-exit when output fits one screen.
+function oc { opencode run "$@" | less -R }
+
+function llama-up {
   llama-server \
     -hf bartowski/Qwen4-35B-A3B-GGUF:Q4_K_S \
     --fit on \
@@ -84,5 +89,5 @@ llama-up() {
     "$@"
 }
 
-llama-down() { pkill -TERM -f llama-server; }
+function llama-down { pkill -TERM -f llama-server; }
 
