@@ -39,24 +39,39 @@ vim.pack.add({
   'https://github.com/folke/which-key.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/vimwiki/vimwiki',
-  'https://github.com/Mofiqul/adwaita.nvim',
   {src = 'https://github.com/nvim-mini/mini.nvim', version = 'main'},
   {src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main'},
-	{src = "https://github.com/rose-pine/neovim", name = "rose-pine"},
-	{src = 'https://github.com/maxmx03/fluoromachine.nvim',},  
+  -- Themes
+  'https://github.com/Mofiqul/adwaita.nvim',
+  {src = 'https://github.com/rose-pine/neovim', name = 'rose-pine'},
+  {src = 'https://github.com/maxmx03/fluoromachine.nvim'},
 })
+
+-- Colorscheme
+local function link_float_highlights()
+  local links = {
+    NormalFloat    = 'Normal',
+    FloatBorder    = 'Normal',
+    MiniPickNormal = 'Normal',
+    MiniPickBorder = 'Normal',
+    WhichKeyNormal = 'Normal',
+    WhichKeyBorder = 'Normal',
+  }
+  for group, target in pairs(links) do
+    vim.api.nvim_set_hl(0, group, {link = target})
+  end
+end
+
+vim.api.nvim_create_autocmd('ColorScheme', {
+  desc = 'Make floating windows match Normal',
+  callback = link_float_highlights,
+})
+
+vim.cmd.colorscheme('adwaita')
 
 -- ========================================================================== --
 -- ==                         PLUGIN CONFIGURATION                         == --
 -- ========================================================================== --
-
----@type fluoromachine
-local fm = require 'fluoromachine'
-fm.setup {
-	theme = 'delta'
-}
-vim.g.adwaita_darker = true
-vim.cmd.colorscheme('adwaita')
 
 -- See :help MiniAlign.config
 require('mini.align').setup()
