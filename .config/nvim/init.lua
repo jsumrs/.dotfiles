@@ -116,39 +116,10 @@ require('mini.pick').setup({
   window = {config = {border = 'single'}},
 })
 
--- Theme the picker like the Waybar nmtui popup (NEWT_COLORS in waybar config):
--- lightgray on black, teal border/title, selection black on teal, entry black on lightgray
-local function pick_nmtui_colors()
-  local fg, bg, teal, gray = '#deddda', '#000000', '#2190a4', '#9a9996'
-  local hl = function(name, opts) vim.api.nvim_set_hl(0, name, opts) end
-  hl('MiniPickNormal',        {fg = fg, bg = bg})
-  hl('MiniPickBorder',        {fg = teal, bg = bg})
-  hl('MiniPickBorderBusy',    {fg = gray, bg = bg})
-  hl('MiniPickBorderText',    {fg = teal, bg = bg})
-  hl('MiniPickHeader',        {fg = teal, bg = bg})
-  hl('MiniPickIconDirectory', {fg = teal, bg = bg})
-  hl('MiniPickIconFile',      {fg = fg, bg = bg})
-  hl('MiniPickMatchCurrent',  {fg = bg, bg = teal})
-  hl('MiniPickMatchMarked',   {fg = bg, bg = fg})
-  hl('MiniPickMatchRanges',   {fg = teal})
-  hl('MiniPickPreviewLine',   {fg = bg, bg = teal})
-  hl('MiniPickPreviewRegion', {fg = bg, bg = teal})
-  hl('MiniPickPrompt',        {fg = bg, bg = fg})
-  hl('MiniPickPromptCaret',   {fg = bg, bg = fg})
-  hl('MiniPickPromptPrefix',  {fg = bg, bg = fg})
-
-  -- which-key popup (bottom right)
-  hl('WhichKey',          {fg = teal})
-  hl('WhichKeyNormal',    {fg = fg, bg = bg})
-  hl('WhichKeyBorder',    {fg = teal, bg = bg})
-  hl('WhichKeyTitle',     {fg = teal, bg = bg})
-  hl('WhichKeyGroup',     {fg = teal})
-  hl('WhichKeyDesc',      {fg = fg})
-  hl('WhichKeySeparator', {fg = gray})
-  hl('WhichKeyValue',     {fg = gray})
-end
-pick_nmtui_colors()
-vim.api.nvim_create_autocmd('ColorScheme', {callback = pick_nmtui_colors})
+-- NOTE: the old nmtui-styled picker/which-key highlights (hardcoded RGB colors)
+-- were removed: with termguicolors off, guifg/guibg are ignored, and hardcoded
+-- colors wouldn't follow the terminal palette anyway. Pickers now inherit the
+-- terminal-driven highlights.
 
 -- See available pickers
 -- :help MiniPick.builtin
