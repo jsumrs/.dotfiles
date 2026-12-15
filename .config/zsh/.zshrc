@@ -12,6 +12,7 @@ if [[ $OSTYPE == darwin* ]]; then
   #macos stuff
 else
   export PATH="$PATH:/snap/bin"
+  . "$HOME/.cargo/env"
 fi
 
 # ---- .NET ----
