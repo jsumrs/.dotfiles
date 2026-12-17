@@ -1,0 +1,25 @@
+// -*- mode: jsonc -*-
+// Waybar for the niri session: everything comes from config.jsonc,
+// and only the keys below replace it (sway modules -> niri modules).
+{
+    "include": ["~/.config/waybar/config.jsonc"],
+    "modules-left": [
+        "niri/workspaces"
+    ],
+    "niri/workspaces": {
+        "format": "{index}"
+    },
+    "custom/power": {
+        "format": "LOCK ▼",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power_menu.xml",
+        "menu-actions": {
+            "lock": "swaylock -f",
+            "logout": "niri msg action quit",
+            "suspend": "systemctl suspend",
+            "reboot": "systemctl reboot",
+            "shutdown": "systemctl poweroff"
+        }
+    }
+}

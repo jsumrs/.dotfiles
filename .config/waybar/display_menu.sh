@@ -5,7 +5,7 @@
 # the same newt library as nmtui, so the NEWT_COLORS below match the NET popup.
 # Changes last until logout; see the "Make permanent" item for a sway `output` line.
 
-export NEWT_COLORS='root=lightgray,black roottext=lightgray,black helpline=black,cyan window=lightgray,black border=cyan,black shadow=black,black title=cyan,black label=lightgray,black textbox=lightgray,black acttextbox=black,cyan listbox=lightgray,black actlistbox=lightgray,black sellistbox=black,cyan actsellistbox=black,lightgray button=black,cyan actbutton=black,lightgray compactbutton=lightgray,black checkbox=lightgray,black actcheckbox=black,cyan entry=black,lightgray disentry=gray,black emptyscale=,gray fullscale=,cyan'
+export NEWT_COLORS='root=lightgray,black roottext=lightgray,black helpline=white,cyan window=lightgray,black border=cyan,black shadow=black,black title=brightcyan,black label=lightgray,black textbox=lightgray,black acttextbox=white,cyan listbox=lightgray,black actlistbox=lightgray,black sellistbox=white,cyan actsellistbox=black,lightgray button=white,cyan actbutton=black,lightgray compactbutton=lightgray,black checkbox=lightgray,black actcheckbox=black,cyan entry=black,lightgray disentry=gray,black emptyscale=,gray fullscale=,cyan'
 
 TITLE='Display Settings'
 

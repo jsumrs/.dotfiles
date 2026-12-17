@@ -4,8 +4,9 @@
  * Original: /etc/xdg/waybar/style.css
  *
  *   #000000 bg        #101010 bg-alt     #282828 inactive border
- *   #deddda fg        #9a9996 fg-dim     #2190a4 rule / frame
- *   #2190a4 accent    #c01c28 urgent     #ffa348 warning
+ *   #deddda fg        #9a9996 fg-dim     #7b28c1 rule / frame
+ *   #7b28c1 accent    #b27ce8 accent text on black
+ *   #c01c28 urgent    #ffa348 warning
  */
 
 * {
@@ -21,7 +22,7 @@
 
 window#waybar {
     background-color: #000000;
-    border-bottom: 2px solid #2190a4;
+    border-bottom: 2px solid #7b28c1;
     color: #deddda;
 }
 
@@ -50,7 +51,7 @@ window#waybar.hidden {
 
 tooltip {
     background-color: #000000;
-    border: 2px solid #2190a4;
+    border: 2px solid #7b28c1;
     border-radius: 0;
 }
 
@@ -95,7 +96,7 @@ button:hover {
 }
 
 #mode {
-    background-color: #2190a4;
+    background-color: #7b28c1;
     color: #ffffff;
 }
 
@@ -137,7 +138,7 @@ button:hover {
 }
 
 #clock {
-    background-color: #2190a4;
+    background-color: #7b28c1;
     color: #ffffff;
     border-left: none;
 }
@@ -157,7 +158,7 @@ button:hover {
 #temperature.critical { color: #ed333b; }
 
 #power-profiles-daemon.performance { color: #ffa348; }
-#power-profiles-daemon.balanced    { color: #2190a4; }
+#power-profiles-daemon.balanced    { color: #b27ce8; }
 #power-profiles-daemon.power-saver { color: #57e389; }
 
 #idle_inhibitor.activated {
@@ -205,9 +206,9 @@ label:focus {
 }
 
 #privacy-item.screenshare { background-color: #c01c28; }
-#privacy-item.audio-in    { background-color: #2190a4; }
-#privacy-item.audio-out   { background-color: #2190a4; }
-#privacy-item.location    { background-color: #2190a4; }
+#privacy-item.audio-in    { background-color: #7b28c1; }
+#privacy-item.audio-out   { background-color: #7b28c1; }
+#privacy-item.location    { background-color: #7b28c1; }
 
 /* Power button + its popup menu (custom/power). */
 #custom-power:hover {
@@ -217,7 +218,7 @@ label:focus {
 
 menu {
     background-color: #000000;
-    border: 2px solid #2190a4;
+    border: 2px solid #7b28c1;
     border-radius: 0;
     padding: 0;
 }
