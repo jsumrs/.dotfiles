@@ -92,3 +92,14 @@ function llama-up {
 
 function llama-down { pkill -TERM -f llama-server; }
 
+function strata-up {
+	strata launch \
+	 --family qwen4-35b-a3b \
+	 --model ud-q4_k_xl \
+	 --context 64k \
+	 --vision off \
+	 --gpu-roles 1=main,0=helper \
+	 "$@"
+}
+
+function strata-down { pkill -TERM -f strata; }
