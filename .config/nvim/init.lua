@@ -119,10 +119,41 @@ require('mini.pick').setup({
   window = {config = {border = 'single'}},
 })
 
--- NOTE: the old nmtui-styled picker/which-key highlights (hardcoded RGB colors)
--- were removed: with termguicolors off, guifg/guibg are ignored, and hardcoded
--- colors wouldn't follow the terminal palette anyway. Pickers now inherit the
--- terminal-driven highlights.
+-- Theme the picker like the Waybar nmtui popup (NEWT_COLORS in waybar config):
+-- lightgray on black, purple border/title, selection white on purple, entry black on lightgray
+-- accent_lt: lighter purple for text on black (#7b28c1 is too dark to read there)
+local function pick_nmtui_colors()
+  local fg, bg, gray, white = '#deddda', '#000000', '#9a9996', '#ffffff'
+  local accent, accent_lt = '#7b28c1', '#b27ce8'
+  local hl = function(name, opts) vim.api.nvim_set_hl(0, name, opts) end
+  hl('MiniPickNormal',        {fg = fg, bg = bg})
+  hl('MiniPickBorder',        {fg = accent, bg = bg})
+  hl('MiniPickBorderBusy',    {fg = gray, bg = bg})
+  hl('MiniPickBorderText',    {fg = accent_lt, bg = bg})
+  hl('MiniPickHeader',        {fg = accent_lt, bg = bg})
+  hl('MiniPickIconDirectory', {fg = accent_lt, bg = bg})
+  hl('MiniPickIconFile',      {fg = fg, bg = bg})
+  hl('MiniPickMatchCurrent',  {fg = white, bg = accent})
+  hl('MiniPickMatchMarked',   {fg = bg, bg = fg})
+  hl('MiniPickMatchRanges',   {fg = accent_lt})
+  hl('MiniPickPreviewLine',   {fg = white, bg = accent})
+  hl('MiniPickPreviewRegion', {fg = white, bg = accent})
+  hl('MiniPickPrompt',        {fg = bg, bg = fg})
+  hl('MiniPickPromptCaret',   {fg = bg, bg = fg})
+  hl('MiniPickPromptPrefix',  {fg = bg, bg = fg})
+
+  -- which-key popup (bottom right)
+  hl('WhichKey',          {fg = accent_lt})
+  hl('WhichKeyNormal',    {fg = fg, bg = bg})
+  hl('WhichKeyBorder',    {fg = accent, bg = bg})
+  hl('WhichKeyTitle',     {fg = accent_lt, bg = bg})
+  hl('WhichKeyGroup',     {fg = accent_lt})
+  hl('WhichKeyDesc',      {fg = fg})
+  hl('WhichKeySeparator', {fg = gray})
+  hl('WhichKeyValue',     {fg = gray})
+end
+pick_nmtui_colors()
+vim.api.nvim_create_autocmd('ColorScheme', {callback = pick_nmtui_colors})
 
 -- See available pickers
 -- :help MiniPick.builtin
@@ -153,7 +184,7 @@ require('mini.statusline').setup({})
 require('mini.extra').setup({})
 
 -- See :help MiniSnippets.config
-require('mini.snippets').setup({})
+-- require('mini.snippets').setup({})
 
 -- See :help MiniCompletion.config
 require('mini.completion').setup({

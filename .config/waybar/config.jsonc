@@ -120,7 +120,7 @@
         // Display settings TUI (wlr-randr + whiptail, themed like nmtui)
         "format": "DISP",
         "tooltip-format": "Display settings",
-        "on-click": "kitty --class displays -o color6=#2190a4 -o color14=#2190a4 -e $HOME/.config/waybar/display_menu.sh"
+        "on-click": "kitty --class displays -o color6=#7b28c1 -o color14=#b27ce8 -e $HOME/.config/waybar/display_menu.sh"
     },
     "tray": {
         // "icon-size": 21,
@@ -196,7 +196,7 @@
         "format-disconnected": "NET DOWN",
         "format-alt": "{ifname}: {ipaddr}/{cidr}",
         "format-alt-click": "click-right",
-        "on-click": "env NEWT_COLORS='root=lightgray,black roottext=lightgray,black helpline=black,cyan window=lightgray,black border=cyan,black shadow=black,black title=cyan,black label=lightgray,black textbox=lightgray,black acttextbox=black,cyan listbox=lightgray,black actlistbox=lightgray,black sellistbox=black,cyan actsellistbox=black,lightgray button=black,cyan actbutton=black,lightgray compactbutton=lightgray,black checkbox=lightgray,black actcheckbox=black,cyan entry=black,lightgray disentry=gray,black emptyscale=,gray fullscale=,cyan' kitty --class nmtui -o color6=#2190a4 -o color14=#2190a4 -e nmtui"
+        "on-click": "env NEWT_COLORS='root=lightgray,black roottext=lightgray,black helpline=white,cyan window=lightgray,black border=cyan,black shadow=black,black title=brightcyan,black label=lightgray,black textbox=lightgray,black acttextbox=white,cyan listbox=lightgray,black actlistbox=lightgray,black sellistbox=white,cyan actsellistbox=black,lightgray button=white,cyan actbutton=black,lightgray compactbutton=lightgray,black checkbox=lightgray,black actcheckbox=black,cyan entry=black,lightgray disentry=gray,black emptyscale=,gray fullscale=,cyan' kitty --class nmtui -o color6=#7b28c1 -o color14=#b27ce8 -e nmtui"
     },
     "cpu": {
         "format": "CPU {usage}%",

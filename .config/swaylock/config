@@ -2,8 +2,8 @@
 #image=/home/june/Pictures/my-neighbour-totoro-sunflowers.png
 #scaling=fill
 
-# IBM workstation look: solid Adwaita teal (#2190a4), lighter teal ring (#6ad0e1).
-color=2190a4
+# IBM workstation look: solid purple (#7b28c1), lighter purple ring (#b27ce8).
+color=7b28c1
 font=Px437 IBM PS/55 re.
 font-size=32
 indicator-radius=110
@@ -11,35 +11,35 @@ indicator-thickness=8
 show-failed-attempts
 
 # Ring colours: idle / typing / clearing / verifying / wrong
-inside-color=2190a4
-ring-color=6ad0e1
-line-color=2190a4
-separator-color=2190a4
+inside-color=7b28c1
+ring-color=b27ce8
+line-color=7b28c1
+separator-color=7b28c1
 text-color=ffffff
 key-hl-color=000000
 bs-hl-color=ffa348
 
-inside-clear-color=2190a4
+inside-clear-color=7b28c1
 ring-clear-color=ffa348
-line-clear-color=2190a4
+line-clear-color=7b28c1
 text-clear-color=ffffff
 
-inside-ver-color=2190a4
+inside-ver-color=7b28c1
 ring-ver-color=ffffff
-line-ver-color=2190a4
+line-ver-color=7b28c1
 text-ver-color=ffffff
 
-inside-wrong-color=2190a4
+inside-wrong-color=7b28c1
 ring-wrong-color=ed333b
-line-wrong-color=2190a4
+line-wrong-color=7b28c1
 text-wrong-color=ffffff
 
 caps-lock-key-hl-color=ffa348
 caps-lock-bs-hl-color=ed333b
-inside-caps-lock-color=2190a4
+inside-caps-lock-color=7b28c1
 ring-caps-lock-color=ffa348
 text-caps-lock-color=ffffff
 
-layout-bg-color=2190a4
-layout-border-color=6ad0e1
+layout-bg-color=7b28c1
+layout-border-color=b27ce8
 layout-text-color=ffffff

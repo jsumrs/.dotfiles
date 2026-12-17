@@ -8,10 +8,11 @@
     bg-alt:    #101010;
     fg:        #deddda;
     fg-dim:    #9a9996;
-    accent:    #2190a4;
+    accent:    #7b28c1;
+    accent-lt: #b27ce8;
     accent-fg: #ffffff;
     urgent:    #c01c28;
-    line:      #2190a4;
+    line:      #7b28c1;
 
     font:             "Px437 IBM PS/55 re. 24";
     background-color: transparent;
@@ -112,12 +113,12 @@ element selected.urgent {
 
 element normal.active,
 element alternate.active {
-    text-color: @line;
+    text-color: @accent-lt;
 }
 
 element selected.active {
     background-color: @line;
-    text-color:       @bg;
+    text-color:       @accent-fg;
 }
 
 element-text, element-icon {
